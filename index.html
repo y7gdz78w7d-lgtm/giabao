@@ -1,716 +1,401 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>
-Nơi những suy nghĩ tận đáy lòng được nói ra
-</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
 
 <style>
-
 * {
     box-sizing: border-box;
+    user-select: none;
 }
 
 body {
-
     margin: 0;
-
     min-height: 100vh;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    background:
-        linear-gradient(
-            135deg,
-            #fff1f5,
-            #fce4ed,
-            #f8d9e5
-        );
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
-    padding: 20px;
-
-    color: #432936;
+    background: #202124;
+    font-family: Arial, sans-serif;
 }
 
-
-.card {
-
-    width: 100%;
-
-    max-width: 650px;
-
-    background: rgba(255,255,255,0.94);
-
-    border-radius: 28px;
-
-    padding: 32px;
-
-    box-shadow:
-        0 20px 60px
-        rgba(100,30,60,0.18);
-
+.calculator {
+    width: 390px;
+    background: #343638;
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #000;
 }
 
-
-h1 {
-
-    margin: 0;
-
-    text-align: center;
-
-    color: #a52f61;
-
-    font-size: 27px;
-
-    line-height: 1.3;
-
-}
-
-
-.subtitle {
-
-    text-align: center;
-
-    color: #8d6b79;
-
-    margin-top: 12px;
-
-    margin-bottom: 30px;
-
-    line-height: 1.6;
-
-}
-
-
-label {
-
-    display: block;
-
+.brand {
+    color: #ddd;
     font-weight: bold;
-
-    margin-top: 17px;
-
-    margin-bottom: 8px;
-
+    font-size: 15px;
+    margin-bottom: 5px;
 }
 
-
-input {
-
-    width: 100%;
-
-    padding: 15px;
-
-    border-radius: 14px;
-
-    border: 1px solid #dfb9ca;
-
-    background: #fff;
-
-    font-size: 16px;
-
-    outline: none;
-
+.model {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
 
-
-input:focus {
-
-    border-color: #b83f70;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(184,63,112,0.12);
-
+.screen {
+    background: #cbd5a7;
+    border: 5px solid #252525;
+    border-radius: 8px;
+    height: 105px;
+    padding: 10px;
+    color: #111;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
 }
 
+.mode {
+    font-size: 12px;
+    height: 20px;
+}
+
+.expression {
+    height: 35px;
+    text-align: right;
+    font-size: 22px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.result {
+    text-align: right;
+    font-size: 27px;
+    font-weight: bold;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-top: 15px;
+}
 
 button {
-
-    width: 100%;
-
-    margin-top: 24px;
-
-    padding: 16px;
-
-    border: none;
-
-    border-radius: 15px;
-
-    background: #b83f70;
-
+    height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: #55585c;
     color: white;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.2s;
-
-}
-
-
-button:hover {
-
-    background: #982b59;
-
-    transform: translateY(-1px);
-
-}
-
-
-#error {
-
-    min-height: 22px;
-
-    margin-top: 15px;
-
-    text-align: center;
-
-    color: #bd3154;
-
-    font-size: 15px;
-
-}
-
-
-.letter {
-
-    display: none;
-
-    margin-top: 25px;
-
-    padding: 27px;
-
-    border-radius: 21px;
-
-    background: #fff8fb;
-
-    border: 1px solid #efd1df;
-
-    line-height: 1.8;
-
     font-size: 16px;
-
-    animation: appear 0.5s ease;
-
-}
-
-
-.letter h2 {
-
-    margin-top: 0;
-
-    color: #a52f61;
-
-    line-height: 1.4;
-
-}
-
-
-.signature {
-
-    margin-top: 28px;
-
-    text-align: right;
-
     font-weight: bold;
-
-    color: #9c4168;
-
+    cursor: pointer;
+    box-shadow: 0 3px 0 #222;
 }
 
-
-small {
-
-    display: block;
-
-    margin-top: 18px;
-
-    text-align: center;
-
-    color: #987b88;
-
+button:active {
+    transform: translateY(3px);
+    box-shadow: none;
 }
 
-
-@keyframes appear {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(12px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
+.func {
+    background: #45474a;
+    font-size: 14px;
 }
 
-
-@media (max-width: 500px) {
-
-    body {
-
-        padding: 12px;
-
-    }
-
-    .card {
-
-        padding: 23px 18px;
-
-        border-radius: 22px;
-
-    }
-
-    h1 {
-
-        font-size: 23px;
-
-    }
-
-    .letter {
-
-        padding: 21px;
-
-        font-size: 15px;
-
-    }
-
+.orange {
+    background: #8b5a25;
 }
 
+.blue {
+    background: #315b80;
+}
+
+.red {
+    background: #8b3030;
+}
+
+.equal {
+    background: #28743c;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.history {
+    margin-top: 12px;
+    background: #292b2d;
+    color: #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    height: 75px;
+    overflow-y: auto;
+    font-size: 12px;
+}
 </style>
-
 </head>
-
 
 <body>
 
+<div class="calculator">
 
-<div class="card">
+    <div class="brand">CASIO</div>
+    <div class="model">fx-580VN X • Scientific Calculator</div>
 
+    <div class="screen">
+        <div class="mode" id="mode">DEG</div>
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+    </div>
 
-    <h1>
-        Nơi những suy nghĩ tận đáy lòng được nói ra
-    </h1>
+    <div class="buttons">
 
+        <button class="orange" onclick="toggleShift()">SHIFT</button>
+        <button class="blue" onclick="toggleAlpha()">ALPHA</button>
+        <button class="func" onclick="clearAll()">AC</button>
+        <button class="func" onclick="deleteLast()">DEL</button>
+        <button class="func" onclick="insert('(')">(</button>
 
-    <p class="subtitle">
-        Có những lời xin lỗi đáng lẽ nên được nói từ lâu.
-    </p>
+        <button class="func" onclick="insert('sin(')">sin</button>
+        <button class="func" onclick="insert('cos(')">cos</button>
+        <button class="func" onclick="insert('tan(')">tan</button>
+        <button class="func" onclick="insert('log(')">log</button>
+        <button class="func" onclick="insert('ln(')">ln</button>
 
+        <button class="func" onclick="insert('asin(')">sin⁻¹</button>
+        <button class="func" onclick="insert('acos(')">cos⁻¹</button>
+        <button class="func" onclick="insert('atan(')">tan⁻¹</button>
+        <button class="func" onclick="insert('sqrt(')">√</button>
+        <button class="func" onclick="square()">x²</button>
 
-    <label for="name">
-        Họ và tên đầy đủ
-    </label>
+        <button class="func" onclick="insert('π')">π</button>
+        <button class="func" onclick="insert('e')">e</button>
+        <button class="func" onclick="insert('^')">xʸ</button>
+        <button class="func" onclick="insert('%')">%</button>
+        <button class="func" onclick="insert(')')">)</button>
 
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button class="red" onclick="insert('/')">÷</button>
+        <button class="func" onclick="toggleAngle()">DRG</button>
 
-    <input
-        id="name"
-        type="text"
-        placeholder="Nhập họ và tên..."
-        autocomplete="off"
-    >
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button class="red" onclick="insert('*')">×</button>
+        <button class="func" onclick="useAns()">Ans</button>
 
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button class="red" onclick="insert('-')">−</button>
+        <button class="func" onclick="factorial()">x!</button>
 
-    <label for="dob">
-        Ngày sinh
-    </label>
-
-
-    <input
-        id="dob"
-        type="date"
-    >
-
-
-    <label for="password">
-        Mật mã
-    </label>
-
-
-    <input
-        id="password"
-        type="password"
-        placeholder="Nhập mật mã..."
-        autocomplete="off"
-    >
-
-
-    <button onclick="openLetter()">
-        Mở lời xin lỗi
-    </button>
-
-
-    <div id="error"></div>
-
-
-    <div
-        id="letter"
-        class="letter"
-    >
-
-        <h2 id="title"></h2>
-
-        <div id="message"></div>
-
-        <div class="signature">
-            — Em, người thật sự muốn sửa sai
-        </div>
+        <button class="zero" onclick="insert('0')">0</button>
+        <button onclick="insert('.')">.</button>
+        <button class="red" onclick="insert('+')">+</button>
+        <button class="equal" onclick="calculate()">=</button>
 
     </div>
 
-
-    <small>
-        Một lời xin lỗi chỉ có ý nghĩa khi nó đi cùng
-        với sự thay đổi.
-    </small>
-
+    <div class="history" id="history">
+        Lịch sử:
+    </div>
 
 </div>
 
-
-
 <script>
 
+let expression = "";
+let ans = 0;
+let angle = "DEG";
+let shift = false;
+let alpha = false;
 
-/*
-    Hàm chuẩn hóa tên.
+const exp = document.getElementById("expression");
+const result = document.getElementById("result");
+const mode = document.getElementById("mode");
+const history = document.getElementById("history");
 
-    Ví dụ:
-
-    Nguyễn Lưu Trúc Diễm
-    nguyễn lưu trúc diễm
-    NGUYEN LUU TRUC DIEM
-
-    đều được xem là giống nhau.
-*/
-
-function normalizeName(name) {
-
-    return name
-        .trim()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/đ/g, "d")
-        .replace(/Đ/g, "D")
-        .toLowerCase()
-        .replace(/\s+/g, " ");
-
+function update() {
+    exp.textContent = expression;
+    mode.textContent =
+        angle +
+        (shift ? "  SHIFT" : "") +
+        (alpha ? "  ALPHA" : "");
 }
 
-
-
-function openLetter() {
-
-
-    const name =
-        document.getElementById("name").value;
-
-
-    const dob =
-        document.getElementById("dob").value;
-
-
-    const password =
-        document.getElementById("password").value.trim();
-
-
-    const error =
-        document.getElementById("error");
-
-
-    const letter =
-        document.getElementById("letter");
-
-
-    const title =
-        document.getElementById("title");
-
-
-    const message =
-        document.getElementById("message");
-
-
-    /*
-        Xóa nội dung cũ
-    */
-
-    error.textContent = "";
-
-    letter.style.display = "none";
-
-
-    /*
-        Kiểm tra nhập đủ
-    */
-
-    if (
-        name.trim() === "" ||
-        dob === "" ||
-        password === ""
-    ) {
-
-        error.textContent =
-            "Hãy nhập đầy đủ thông tin nhé.";
-
-        return;
-
-    }
-
-
-    const normalized =
-        normalizeName(name);
-
-
-
-    /*
-    ==================================================
-        TRẦN NGỌC VI THẢO
-        Ngày sinh: 12/10/2011
-        Mật mã: 111111
-    ==================================================
-    */
-
-
-    if (
-
-        normalized === "tran ngoc vi thao" &&
-
-        dob === "2011-10-12" &&
-
-        password === "111111"
-
-    ) {
-
-
-        title.textContent =
-            "Em xin lỗi chị, Trần Ngọc Vi Thảo.";
-
-
-        message.innerHTML = `
-
-            Em xin lỗi chị vì em đã nói dối và
-            nói những điều không đúng sự thật.
-
-            <br><br>
-
-            Em biết những điều đó có thể đã khiến
-            chị buồn, thất vọng và mất niềm tin
-            vào em.
-
-            <br><br>
-
-            Em không muốn tìm lý do để biện minh
-            cho những gì em đã làm. Em biết mình
-            đã sai và em thật sự muốn sửa sai.
-
-            <br><br>
-
-            Vì vậy, em muốn xin chị cho em
-            <b>một tháng</b> để thay đổi bản thân.
-
-            <br><br>
-
-            Em không muốn dùng lời nói để bắt chị
-            phải tin em ngay. Em muốn dùng chính
-            những việc em làm trong khoảng thời gian
-            đó để chứng minh rằng em thật sự
-            nghiêm túc.
-
-            <br><br>
-
-            Em biết một tháng không thể thay đổi
-            tất cả mọi thứ ngay lập tức, nhưng em
-            sẽ cố gắng từng ngày để trở thành
-            một người tốt hơn và biết trân trọng
-            chị hơn.
-
-            <br><br>
-
-            Em hứa với chị rằng em sẽ thay đổi,
-            sẽ suy nghĩ kỹ hơn trước khi nói và
-            trước khi làm, và sẽ không lặp lại
-            những chuyện đã khiến chị buồn nữa.
-
-            <br><br>
-
-            Em không dám hứa rằng mình sẽ hoàn hảo,
-            nhưng em hứa rằng lần này em sẽ thật sự
-            cố gắng bằng hành động.
-
-            <br><br>
-
-            Em chỉ mong chị cho em một cơ hội để
-            chứng minh điều đó.
-
-            <br><br>
-
-            Em xin lỗi chị, thật lòng.
-            Và cảm ơn chị vì đã đọc những lời
-            từ tận đáy lòng của em.
-        `;
-
-
-        letter.style.display = "block";
-
-    }
-
-
-
-    /*
-    ==================================================
-        NGUYỄN LƯU TRÚC DIỄM
-        Ngày sinh: 24/09/2011
-        Mật mã: 222222
-    ==================================================
-    */
-
-
-    else if (
-
-        normalized === "nguyen luu truc diem" &&
-
-        dob === "2011-09-24" &&
-
-        password === "222222"
-
-    ) {
-
-
-        title.textContent =
-            "Em xin lỗi chị, Nguyễn Lưu Trúc Diễm.";
-
-
-        message.innerHTML = `
-
-            Em muốn nói với chị một lời xin lỗi
-            thật lòng vì những chuyện em đã làm.
-
-            <br><br>
-
-            Em xin lỗi chị vì em đã nói xấu chị
-            và vì em đã không giữ lời hứa của mình.
-
-            <br><br>
-
-            Em hiểu rằng những lời em nói có thể
-            đã khiến chị buồn, thất vọng và mất
-            niềm tin vào em.
-
-            <br><br>
-
-            Em không muốn lấy bất kỳ lý do nào
-            để biện minh cho những việc đó.
-
-            Em đã sai, và em thật sự nhận ra
-            điều đó.
-
-            <br><br>
-
-            Em cũng hiểu rằng một lời hứa khi đã
-            nói ra thì cần phải được trân trọng.
-
-            Vì vậy, em muốn từ bây giờ mình sẽ
-            cẩn thận hơn với lời nói và hành động
-            của mình.
-
-            <br><br>
-
-            Em hứa với chị rằng em sẽ thay đổi,
-            sẽ không nói những điều làm chị tổn
-            thương nữa và sẽ cố gắng giữ lời hứa
-            của mình.
-
-            <br><br>
-
-            Em biết chỉ nói “em sẽ thay đổi” thì
-            chưa đủ.
-
-            Em muốn để thời gian và hành động
-            chứng minh điều đó thay cho em.
-
-            <br><br>
-
-            Em thật sự trân trọng chị và những
-            điều tốt đẹp mà chị đã dành cho em.
-
-            Em không mong chị có thể quên mọi
-            chuyện ngay lập tức.
-
-            <br><br>
-
-            Em chỉ mong chị cho em một cơ hội
-            để sửa sai và chứng minh rằng em
-            thật sự muốn trở nên tốt hơn.
-
-            <br><br>
-
-            Em hứa rằng em sẽ cố gắng thay đổi
-            và không để những chuyện như vậy
-            lặp lại nữa.
-
-            <br><br>
-
-            Em xin lỗi chị, thật lòng.
-
-            Cảm ơn chị vì đã đọc những lời này
-            của em.
-        `;
-
-
-        letter.style.display = "block";
-
-    }
-
-
-
-    /*
-    ==================================================
-        SAI THÔNG TIN
-    ==================================================
-    */
-
-
-    else {
-
-        error.textContent =
-            "Thông tin hoặc mật mã chưa đúng.";
-
-          
-    }
-
+function insert(x) {
+    expression += x;
+    update();
 }
+
+function clearAll() {
+    expression = "";
+    result.textContent = "0";
+    update();
+}
+
+function deleteLast() {
+    expression = expression.slice(0, -1);
+    update();
+}
+
+function square() {
+    if (expression) expression += "^2";
+    update();
+}
+
+function useAns() {
+    expression += ans;
+    update();
+}
+
+function toggleShift() {
+    shift = !shift;
+    update();
+}
+
+function toggleAlpha() {
+    alpha = !alpha;
+    update();
+}
+
+function toggleAngle() {
+    if (angle === "DEG")
+        angle = "RAD";
+    else
+        angle = "DEG";
+
+    update();
+}
+
+function factorial() {
+    expression += "!";
+    update();
+}
+
+function fact(n) {
+    if (n < 0 || !Number.isInteger(n))
+        throw Error();
+
+    let r = 1;
+
+    for (let i = 2; i <= n; i++)
+        r *= i;
+
+    return r;
+}
+
+function calculate() {
+
+    if (!expression) return;
+
+    try {
+
+        let e = expression;
+
+        e = e.replace(/π/g, "Math.PI");
+        e = e.replace(/\be\b/g, "Math.E");
+
+        e = e.replace(/sqrt\(/g, "Math.sqrt(");
+
+        e = e.replace(/log\(/g, "Math.log10(");
+        e = e.replace(/ln\(/g, "Math.log(");
+
+        if (angle === "DEG") {
+
+            e = e.replace(/sin\(/g,
+                "Math.sin(Math.PI/180*");
+
+            e = e.replace(/cos\(/g,
+                "Math.cos(Math.PI/180*");
+
+            e = e.replace(/tan\(/g,
+                "Math.tan(Math.PI/180*");
+
+            e = e.replace(/asin\(/g,
+                "(180/Math.PI*Math.asin(");
+
+            e = e.replace(/acos\(/g,
+                "(180/Math.PI*Math.acos(");
+
+            e = e.replace(/atan\(/g,
+                "(180/Math.PI*Math.atan(");
+        }
+        else {
+
+            e = e.replace(/sin\(/g, "Math.sin(");
+            e = e.replace(/cos\(/g, "Math.cos(");
+            e = e.replace(/tan\(/g, "Math.tan(");
+
+            e = e.replace(/asin\(/g, "Math.asin(");
+            e = e.replace(/acos\(/g, "Math.acos(");
+            e = e.replace(/atan\(/g, "Math.atan(");
+        }
+
+        e = e.replace(/\^/g, "**");
+
+        e = e.replace(/(\d+(?:\.\d+)?)%/g,
+            "($1/100)");
+
+        e = e.replace(/(\d+)!/g,
+            "fact($1)");
+
+        let value = Function(
+            "fact",
+            '"use strict"; return (' + e + ')'
+        )(fact);
+
+        if (!Number.isFinite(value))
+            throw Error();
+
+        value = Math.round(value * 1e12) / 1e12;
+
+        ans = value;
+
+        result.textContent = value;
+
+        history.innerHTML +=
+            "<div>" +
+            expression +
+            " = <b>" +
+            value +
+            "</b></div>";
+
+    }
+    catch {
+        result.textContent = "Math ERROR";
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+
+    let k = e.key;
+
+    if (
+        (k >= "0" && k <= "9") ||
+        "+-*/().^%".includes(k)
+    ) {
+        insert(k);
+    }
+
+    if (k === "Enter")
+        calculate();
+
+    if (k === "Backspace")
+        deleteLast();
+
+    if (k === "Escape")
+        clearAll();
+
+});
+
+update();
 
 </script>
 
-
 </body>
-
 </html>
