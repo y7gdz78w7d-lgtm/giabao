@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nơi những suy nghĩ tận đáy lòng được nói ra</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#fff1f2,#fce7f3,#fdf2f8);
+  display:flex; justify-content:center; align-items:center; padding:24px;
+  color:#3f2936;
+}
+.card{
+  width:min(620px,100%); background:rgba(255,255,255,.9);
+  border-radius:28px; padding:34px; box-shadow:0 20px 60px rgba(120,50,80,.15);
+}
+h1{text-align:center;font-size:25px;margin:0 0 10px;color:#8f315b}
+.subtitle{text-align:center;color:#8b6878;margin-bottom:28px}
+label{display:block;margin:15px 0 7px;font-weight:700}
+input{
+  width:100%; padding:14px 16px; border:1px solid #e8c9d8;
+  border-radius:14px; outline:none; font-size:16px;
+}
+input:focus{border-color:#c45b87;box-shadow:0 0 0 3px #fce7f3}
+button{
+  width:100%; margin-top:22px; padding:15px; border:0;
+  border-radius:14px; background:#b83f70;color:white;
+  font-size:17px;font-weight:700;cursor:pointer;
+}
+button:hover{background:#9f315e}
+#error{color:#b42345;text-align:center;margin-top:15px;min-height:20px}
+.letter{
+  display:none;margin-top:25px;padding:25px;border-radius:20px;
+  background:#fff8fb;border:1px solid #f1d4e1;line-height:1.75;
+  animation:fade .5s ease;
+}
+.letter h2{color:#a33462;margin-top:0}
+.signature{text-align:right;margin-top:25px;font-weight:700;color:#9a4267}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+small{display:block;text-align:center;margin-top:13px;color:#9a7b89}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Nơi những suy nghĩ tận đáy lòng được nói ra</h1>
+  <p class="subtitle">Có những lời xin lỗi đáng lẽ nên được nói từ lâu.</p>
+
+  <label for="name">Họ và tên đầy đủ</label>
+  <input id="name" type="text" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off">
+
+  <label for="dob">Ngày sinh</label>
+  <input id="dob" type="date">
+
+  <button onclick="showLetter()">Mở lời xin lỗi</button>
+  <div id="error"></div>
+
+  <div id="letter" class="letter">
+    <h2 id="title"></h2>
+    <div id="message"></div>
+    <div class="signature">— Chị, người thật sự muốn nói lời xin lỗi</div>
+  </div>
+  <small>Hãy nhập đúng họ tên đầy đủ và ngày sinh.</small>
+</div>
+
+<script>
+function normalize(s){
+  return s.trim().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/đ/g,"d")
+    .replace(/\\s+/g," ");
+}
+
+function showLetter(){
+  const name=document.getElementById("name").value.trim();
+  const dob=document.getElementById("dob").value;
+  const error=document.getElementById("error");
+  const letter=document.getElementById("letter");
+
+  error.textContent="";
+  letter.style.display="none";
+
+  if(!name || !dob){
+    error.textContent="Hãy nhập đầy đủ họ tên và ngày sinh nhé.";
+    return;
+  }
+
+  const n=normalize(name);
+
+  if(n==="nguyen luu truc diem" && dob==="2011-09-24"){
+    document.getElementById("title").textContent="Chị xin lỗi em, Nguyễn Lưu Trúc Diễm.";
+    document.getElementById("message").innerHTML=`
+      Chị muốn xin lỗi em một cách nghiêm túc vì những chuyện chị đã làm.
+      Chị đã nói xấu em và đặc biệt là chị đã không giữ lời hứa của mình.
+      Chị hiểu rằng một lời hứa khi đã nói ra thì không nên xem nhẹ, và những
+      lời chị nói về em cũng có thể khiến em buồn, thất vọng hoặc mất niềm tin.
+
+      <br><br>
+      Chị không muốn lấy lý do hay biện minh cho những việc đó. Sai là sai,
+      và chị chịu trách nhiệm về những gì mình đã nói và làm.
+
+      <br><br>
+      Chị cũng không mong chỉ bằng một câu “xin lỗi” là mọi thứ lập tức trở lại
+      như cũ. Nếu em cần thời gian thì chị tôn trọng điều đó. Điều chị muốn
+      em biết là chị thật sự nhận ra lỗi của mình và sẽ cố gắng chứng minh
+      bằng hành động, chứ không chỉ nói suông.
+
+      <br><br>
+      Cảm ơn em vì đã đọc đến đây. Chị xin lỗi vì đã làm em thất vọng.
+      Mong rằng ít nhất lời xin lỗi này cho em thấy chị thật sự trân trọng
+      mối quan hệ này.
+    `;
+    letter.style.display="block";
+  }
+  else if(n==="tran ngoc vi thao" && dob==="2011-10-12"){
+    document.getElementById("title").textContent="Chị xin lỗi em, Trần Ngọc Vi Thảo.";
+    document.getElementById("message").innerHTML=`
+      Chị xin lỗi em vì chị đã nói dối và nói những điều không đúng sự thật.
+      Đặc biệt, chuyện chị xin một tháng để thay đổi nhưng lại không làm đúng
+      như những gì chị đã nói là lỗi của chị.
+
+      <br><br>
+      Chị hiểu rằng điều khiến người khác thất vọng không chỉ là lời nói dối,
+      mà còn là việc chị đã khiến em tin vào một lời hứa mà chị chưa thực sự
+      chứng minh được bằng hành động.
+
+      <br><br>
+      Chị không muốn viện lý do để biến cái sai thành cái đúng. Chị chỉ muốn
+      thừa nhận rằng chị đã làm sai và chị hiểu vì sao em có thể mất niềm tin
+      vào tao.
+
+      <br><br>
+      Nếu chị còn cơ hội để sửa thì chị muốn dùng hành động để chứng minh,
+      chứ không bắt em phải tin chị ngay. Chị cũng tôn trọng cảm xúc và
+      quyết định của em, dù nó có thể không giống điều chị mong muốn.
+
+      <br><br>
+      Cuối cùng, chị thật sự xin lỗi vì đã không thành thật và không giữ đúng
+      những gì chị đã nói. Cảm ơn em vì đã đọc lời xin lỗi này.
+    `;
+    letter.style.display="block";
+  }
+  else{
+    error.textContent="Thông tin này chưa có lời xin lỗi được viết riêng.";
+  }
+}
+</script>
+</body>
+</html>
