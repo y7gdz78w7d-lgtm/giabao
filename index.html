@@ -1,591 +1,448 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C++ Fast Studio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Nhiệm Vụ Lớp 9B9 - THCS Tây Nha Trang (PH1)</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --border-color: #000000;
+            --gray-light: #f5f5f5;
+            --gray-text: #555555;
+        }
 
-<style>
-*{
-    box-sizing:border-box;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-body{
-    margin:0;
-    background:#1e1e1e;
-    color:#d4d4d4;
-    font:14px Consolas,"Courier New",monospace;
-    height:100vh;
-    overflow:hidden;
-}
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
 
-header{
-    height:48px;
-    background:#181818;
-    display:flex;
-    align-items:center;
-    padding:0 14px;
-    gap:10px;
-    border-bottom:1px solid #333;
-}
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid var(--border-color);
+            padding: 24px;
+            background: #fff;
+        }
 
-.logo{
-    font-weight:bold;
-    color:white;
-}
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            position: relative;
+        }
 
-.logo b{
-    color:#4ec9b0;
-}
+        header h1 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
 
-button,
-label.btn{
-    border:0;
-    background:#333;
-    color:#ddd;
-    padding:8px 13px;
-    border-radius:4px;
-    cursor:pointer;
-    font-family:inherit;
-}
+        header h2 {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--gray-text);
+        }
 
-button:hover,
-label.btn:hover{
-    background:#444;
-}
+        .admin-toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #fff;
+            color: #000;
+            border: 1px solid #000;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
 
-.run{
-    background:#16825d;
-    color:white;
-}
+        .admin-toggle-btn.active {
+            background: #000;
+            color: #fff;
+        }
 
-.submit{
-    background:#0969da;
-    color:white;
-}
+        .section-box {
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            margin-bottom: 24px;
+        }
 
-main{
-    display:grid;
-    grid-template-columns:220px 1fr 330px;
-    height:calc(100vh - 48px);
-}
+        .section-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+            text-transform: uppercase;
+        }
 
-aside{
-    border-right:1px solid #333;
-    padding:12px;
-    background:#252526;
-}
+        .form-group {
+            margin-bottom: 12px;
+        }
 
-h4{
-    margin:4px 0 12px;
-    color:#bbb;
-}
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
 
-.file{
-    padding:8px;
-    cursor:pointer;
-}
+        input[type="text"],
+        textarea,
+        input[type="date"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            color: #000;
+            font-size: 0.95rem;
+            outline: none;
+        }
 
-.file:hover{
-    background:#37373d;
-}
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
 
-#fileInput{
-    display:none;
-}
+        button.btn-submit {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #000;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
-.editorWrap{
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-}
+        button.btn-submit:hover {
+            background-color: #333;
+        }
 
-.tabs{
-    height:36px;
-    background:#252526;
-    padding:10px 14px;
-    color:white;
-}
+        .task-list {
+            list-style: none;
+        }
 
-.codearea{
-    flex:1;
-    position:relative;
-}
+        .task-item {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: #fff;
+        }
 
-.lines{
-    position:absolute;
-    left:0;
-    top:0;
-    bottom:0;
-    width:45px;
-    background:#1e1e1e;
-    color:#858585;
-    text-align:right;
-    padding:12px 7px;
-    line-height:20px;
-    overflow:hidden;
-    white-space:pre;
-}
+        .task-item.pending {
+            border-style: dashed;
+            background-color: var(--gray-light);
+        }
 
-.editor{
-    position:absolute;
-    left:45px;
-    right:0;
-    top:0;
-    bottom:0;
-    border:0;
-    resize:none;
-    outline:0;
-    background:#1e1e1e;
-    color:#d4d4d4;
-    padding:12px;
-    font:15px/20px Consolas,monospace;
-    tab-size:4;
-}
+        .task-content h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
 
-.right{
-    border-left:1px solid #333;
-    background:#181818;
-    display:flex;
-    flex-direction:column;
-}
+        .task-content p {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
 
-.panel{
-    flex:1;
-    min-height:0;
-    padding:12px;
-    border-bottom:1px solid #333;
-}
+        .task-meta {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+        }
 
-.out{
-    white-space:pre-wrap;
-    color:#d4d4d4;
-    height:100%;
-    overflow:auto;
-}
+        .task-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
 
-.status{
-    height:24px;
-    background:#007acc;
-    color:white;
-    padding:4px 10px;
-    font:12px sans-serif;
-}
+        button.action-btn {
+            padding: 4px 8px;
+            font-size: 0.75srem;
+            border: 1px solid #000;
+            background: #fff;
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+        }
 
-.small{
-    font:12px sans-serif;
-    color:#aaa;
-    margin-top:8px;
-}
+        button.approve-btn {
+            background: #000;
+            color: #fff;
+        }
 
-textarea{
-    font-family:Consolas,monospace;
-}
-</style>
+        button.delete-btn {
+            background: #fff;
+            color: #000;
+        }
+
+        .admin-panel {
+            display: none;
+            background: var(--gray-light);
+            border: 1px solid #000;
+            padding: 10px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--gray-text);
+            font-style: italic;
+            padding: 16px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+            .task-item {
+                flex-direction: column;
+            }
+            .task-actions {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-
-<div class="logo">
-    <b>&lt;/&gt;</b> C++ Fast Studio
-</div>
-
-<button class="run" onclick="runCode()">
-    ▶ Run
-</button>
-
-<button class="submit" onclick="submitCode()">
-    ⇧ Submit
-</button>
-
-<label class="btn" for="fileInput">
-    ＋ Add file của thầy
-</label>
-
-<input
-    id="fileInput"
-    type="file"
-    accept=".cpp,.cc,.cxx,.txt"
->
-
-<span id="filename" class="small">
-    main.cpp
-</span>
-
-</header>
-
-
-<main>
-
-<!-- FILE EXPLORER -->
-
-<aside>
-
-<h4>EXPLORER</h4>
-
-<div class="file">
-    ▾ 📁 PROJECT
-</div>
-
-<div class="file">
-    　📄 main.cpp
-</div>
-
-<div class="small">
-    Thêm file .cpp/.txt để nạp code.
-</div>
-
-</aside>
-
-
-<!-- EDITOR -->
-
-<section class="editorWrap">
-
-<div class="tabs">
-    main.cpp
-</div>
-
-<div class="codearea">
-
-<div class="lines" id="lines">
-1
-</div>
-
-<textarea
-    spellcheck="false"
-    class="editor"
-    id="code"
->#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    cout << "Hello, bro!" << endl;
-    return 0;
-}</textarea>
-
-</div>
-
-<div class="status">
-
-C++　 UTF-8　 Ln
-<span id="ln">1</span>,
-Col
-<span id="col">1</span>
-
-</div>
-
-</section>
-
-
-<!-- RIGHT PANEL -->
-
-<section class="right">
-
-<div class="panel">
-
-<h4>
-INPUT
-</h4>
-
-<textarea
-    id="stdin"
-    style="
-    width:100%;
-    height:80%;
-    background:#111;
-    color:#ddd;
-    border:1px solid #444;
-    padding:8px;
-    "
-    placeholder="Nhập input ở đây..."
-></textarea>
-
-</div>
-
-
-<div class="panel">
-
-<h4>
-OUTPUT / TERMINAL
-</h4>
-
-<div
-    id="output"
-    class="out"
->
-Sẵn sàng. Bấm Run để chạy code.
-</div>
-
-</div>
-
-</section>
-
-</main>
-
-
-<script>
-
-const code =
-document.getElementById("code");
-
-const lines =
-document.getElementById("lines");
-
-const output =
-document.getElementById("output");
-
-
-/* UPDATE LINE NUMBER */
-
-function update(){
-
-    let count =
-        code.value.split("\n").length;
-
-    lines.textContent =
-        Array.from(
-            {length:count},
-            (_,i)=>i+1
-        ).join("\n");
-
-
-    let position =
-        code.selectionStart;
-
-    let before =
-        code.value.slice(0,position);
-
-    let arr =
-        before.split("\n");
-
-
-    document.getElementById("ln")
-        .textContent = arr.length;
-
-    document.getElementById("col")
-        .textContent =
-        arr[arr.length-1].length + 1;
-}
-
-
-code.addEventListener(
-    "input",
-    update
-);
-
-code.addEventListener(
-    "keyup",
-    update
-);
-
-code.addEventListener(
-    "click",
-    update
-);
-
-
-code.addEventListener(
-    "scroll",
-    ()=>{
-        lines.scrollTop =
-            code.scrollTop;
-    }
-);
-
-
-/* LOAD FILE */
-
-document
-.getElementById("fileInput")
-.addEventListener(
-    "change",
-    async function(e){
-
-        let file =
-            e.target.files[0];
-
-        if(!file)
-            return;
-
-        code.value =
-            await file.text();
-
-        document
-        .getElementById("filename")
-        .textContent =
-            file.name;
-
-        update();
-
-        output.textContent =
-            "Đã nạp file: "
-            + file.name;
-    }
-);
-
-
-/* TAB */
-
-code.addEventListener(
-    "keydown",
-    function(e){
-
-        if(e.key === "Tab"){
-
-            e.preventDefault();
-
-            let start =
-                code.selectionStart;
-
-            let end =
-                code.selectionEnd;
-
-            code.setRangeText(
-                "    ",
-                start,
-                end,
-                "end"
-            );
-
-            update();
-        }
-
-
-        /* CTRL + ENTER */
-
-        if(
-            (e.ctrlKey || e.metaKey)
-            &&
-            e.key === "Enter"
-        ){
-
-            e.preventDefault();
-
-            runCode();
-        }
-
-    }
-);
-
-
-/* RUN */
-
-async function runCode(){
-
-    output.textContent =
-        "▶ Đang chuẩn bị chạy...\n";
-
-
-    let source =
-        code.value;
-
-
-    if(
-        !/int\s+main\s*\(/.test(source)
-    ){
-
-        output.textContent =
-            "❌ Compile error:\n"
-            + "Không tìm thấy int main().";
-
-        return;
-    }
-
-
-    /*
-       Đây là phần demo.
-       HTML thuần không tự compile
-       được C++ native.
-    */
-
-    let matches =
-        [
-            ...source.matchAll(
-                /cout\s*<<\s*"([^"]*)"/g
-            )
+    <div class="container">
+        <header>
+            <button id="adminToggleBtn" class="admin-toggle-btn" onclick="toggleAdminMode()">Chế độ: Học sinh</button>
+            <h1>LỚP 9B9</h1>
+            <h2>THCS Tây Nha Trang - Phân hiệu 1 • Bảng Nhiệm Vụ Hằng Ngày</h2>
+        </header>
+
+        <!-- KHUNG ĐĂNG NHIỆM VỤ CÁ NHÂN -->
+        <div class="section-box">
+            <h3>Đăng tải nhiệm vụ mới</h3>
+            <form id="taskForm" onsubmit="handleAddTask(event)">
+                <div class="form-group">
+                    <label for="authorName">Họ và tên người đăng:</label>
+                    <input type="text" id="authorName" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskTitle">Tiêu đề nhiệm vụ:</label>
+                    <input type="text" id="taskTitle" placeholder="Ví dụ: Nộp bài tập Toán hình" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDesc">Nội dung chi tiết:</label>
+                    <textarea id="taskDesc" placeholder="Mô tả cụ thể nhiệm vụ cần làm..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskDeadline">Hạn hoàn thành:</label>
+                    <input type="date" id="taskDeadline" required>
+                </div>
+                <button type="submit" class="btn-submit">Gửi nhiệm vụ (Chờ kiểm duyệt)</button>
+            </form>
+        </div>
+
+        <!-- KHUNG ADMIN KIỂM DUYỆT (ẨN/HIỆN) -->
+        <div id="adminBanner" class="admin-panel" style="display: none;">
+            <span><strong>Đang ở Chế độ Admin:</strong> Bạn có quyền duyệt hoặc xóa các nhiệm vụ đang chờ.</span>
+            <span id="pendingCountBadge">0 nhiệm vụ chờ duyệt</span>
+        </div>
+
+        <!-- DANH SÁCH NHIỆM VỤ ĐÃ DUYỆT -->
+        <div class="section-box">
+            <h3>Nhiệm vụ chính thức của lớp</h3>
+            <div id="approvedTasksList"></div>
+        </div>
+
+        <!-- DANH SÁCH NHIỆM VỤ CHỜ KIỂM DUYỆT (CHỈ ADMIN THẤY) -->
+        <div class="section-box" id="pendingSection" style="display: none;">
+            <h3>Danh sách chờ kiểm duyệt (Admin)</h3>
+            <div id="pendingTasksList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Key lưu trữ localStorage
+        const STORAGE_KEY = 'lop9b9_tasks_data';
+
+        // Trạng thái Admin
+        let isAdmin = false;
+
+        // Dữ liệu mẫu ban đầu (nếu chưa có trong localStorage)
+        let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+            {
+                id: 1,
+                author: "Ban Cán Sự lớp",
+                title: "Truy bài đầu giờ 15 phút",
+                desc: "Ôn tập lại phần hình học chương 1 để kiểm tra miệng.",
+                deadline: "2026-09-15",
+                status: "approved" // approved | pending
+            }
         ];
 
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            renderTasks();
+        }
 
-    if(matches.length){
+        function toggleAdminMode() {
+            if (!isAdmin) {
+                const pass = prompt("Nhập mật khẩu Admin (mặc định: admin123):");
+                if (pass === "admin123" || pass === "admin") {
+                    isAdmin = true;
+                } else if (pass !== null) {
+                    alert("Sai mật khẩu Admin!");
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                isAdmin = false;
+            }
 
-        let result =
-            matches
-            .map(
-                x =>
-                x[1]
-                .replace(/\\n/g,"\n")
-            )
-            .join("");
+            const btn = document.getElementById('adminToggleBtn');
+            const adminBanner = document.getElementById('adminBanner');
+            const pendingSection = document.getElementById('pendingSection');
 
+            if (isAdmin) {
+                btn.textContent = "Chế độ: ADMIN";
+                btn.classList.add('active');
+                adminBanner.style.display = 'flex';
+                pendingSection.style.display = 'block';
+            } else {
+                btn.textContent = "Chế độ: Học sinh";
+                btn.classList.remove('active');
+                adminBanner.style.display = 'none';
+                pendingSection.style.display = 'none';
+            }
+            renderTasks();
+        }
 
-        output.textContent =
-            "▶ Program output:\n"
-            + result;
+        function handleAddTask(e) {
+            e.preventDefault();
+            const author = document.getElementById('authorName').value.trim();
+            const title = document.getElementById('taskTitle').value.trim();
+            const desc = document.getElementById('taskDesc').value.trim();
+            const deadline = document.getElementById('taskDeadline').value;
 
-    }
+            const newTask = {
+                id: Date.now(),
+                author,
+                title,
+                desc,
+                deadline,
+                status: 'pending' // Mới gửi luôn ở trạng thái chờ duyệt
+            };
 
-    else{
+            tasks.push(newTask);
+            saveData();
+            document.getElementById('taskForm').reset();
+            alert("Nhiệm vụ của bạn đã được gửi và đang chờ Admin kiểm duyệt!");
+        }
 
-        output.textContent =
-            "⚠️ Code đã được nhận.\n\n"
-            +
-            "Muốn Run C++ thật cần kết nối "
-            +
-            "compiler/backend.";
-    }
+        function approveTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.status = 'approved';
+                saveData();
+            }
+        }
 
-}
+        function deleteTask(id) {
+            if (confirm("Bạn có chắc chắn muốn xóa nhiệm vụ này?")) {
+                tasks = tasks.filter(t => t.id !== id);
+                saveData();
+            }
+        }
 
+        function renderTasks() {
+            const approvedListEl = document.getElementById('approvedTasksList');
+            const pendingListEl = document.getElementById('pendingTasksList');
+            const pendingCountBadge = document.getElementById('pendingCountBadge');
 
-/* SUBMIT */
+            const approvedTasks = tasks.filter(t => t.status === 'approved');
+            const pendingTasks = tasks.filter(t => t.status === 'pending');
 
-function submitCode(){
+            pendingCountBadge.textContent = `${pendingTasks.length} nhiệm vụ chờ duyệt`;
 
-    localStorage.setItem(
-        "cpp-fast-studio-code",
-        code.value
-    );
+            // Render nhiệm vụ đã duyệt
+            if (approvedTasks.length === 0) {
+                approvedListEl.innerHTML = `<div class="empty-msg">Chưa có nhiệm vụ chính thức nào.</div>`;
+            } else {
+                approvedListEl.innerHTML = approvedTasks.map(t => `
+                    <div class="task-item">
+                        <div class="task-content">
+                            <h4>${escapeHtml(t.title)}</h4>
+                            <p>${escapeHtml(t.desc)}</p>
+                            <div class="task-meta">
+                                Người đăng: <strong>${escapeHtml(t.author)}</strong> | Hạn: <strong>${t.deadline}</strong>
+                            </div>
+                        </div>
+                        ${isAdmin ? `
+                        <div class="task-actions">
+                            <button class="action-btn delete-btn" onclick="deleteTask(${t.id})">Xóa</button>
+                        </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
 
+            // Render nhiệm vụ chờ duyệt (Chỉ hiện khi Admin bật chế độ Admin)
+            if (isAdmin) {
+                if (pendingTasks.length === 0) {
+                    pendingListEl.innerHTML = `<div class="empty-msg">Không có nhiệm vụ nào đang chờ duyệt.</div>`;
+                } else {
+                    pendingListEl.innerHTML = pendingTasks.map(t => `
+                        <div class="task-item pending">
+                            <div class="task-content">
+                                <h4>${escapeHtml(t.title)}</h4>
+                                <p>${escapeHtml(t.desc)}</p>
+                                <div class="task-meta">
+                                    Người đăng: <strong>${escapeHtml(t.author)}</strong> | Hạn: <strong>${t.deadline}</strong>
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <button class="action-btn approve-btn" onclick="approveTask(${t.id})">Duyệt</button>
+                                <button class="action-btn delete-btn" onclick="deleteTask(${t.id})">Từ chối</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
 
-    output.textContent =
-        "⇧ SUBMIT\n\n"
-        +
-        "Code đã được lưu cục bộ.\n"
-        +
-        "Thời gian: "
-        +
-        new Date()
-        .toLocaleTimeString("vi-VN")
-        +
-        "\n\n"
-        +
-        "Muốn submit thật tới hệ thống "
-        +
-        "chấm bài thì cần URL/API của hệ thống.";
-}
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
 
-
-/* LOAD SAVED CODE */
-
-let saved =
-    localStorage.getItem(
-        "cpp-fast-studio-code"
-    );
-
-
-if(saved){
-
-    code.value =
-        saved;
-}
-
-
-update();
-
-</script>
-
+        // Khởi chạy lần đầu
+        renderTasks();
+    </script>
 </body>
 </html>
