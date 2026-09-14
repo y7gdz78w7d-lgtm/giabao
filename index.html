@@ -9,7 +9,7 @@
             --bg-color: #ffffff;
             --text-color: #000000;
             --border-color: #000000;
-            --gray-light: #f5f5f5;
+            --gray-light: #f4f4f4;
             --gray-text: #555555;
         }
 
@@ -28,11 +28,12 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             border: 2px solid var(--border-color);
             padding: 24px;
             background: #fff;
+            box-shadow: 6px 6px 0px #000000;
         }
 
         header {
@@ -44,15 +45,15 @@
         }
 
         header h1 {
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-bottom: 4px;
         }
 
         header h2 {
-            font-size: 1rem;
-            font-weight: normal;
+            font-size: 0.95rem;
+            font-weight: 500;
             color: var(--gray-text);
         }
 
@@ -62,11 +63,18 @@
             right: 0;
             background: #fff;
             color: #000;
-            border: 1px solid #000;
-            padding: 4px 10px;
+            border: 2px solid #000;
+            padding: 6px 12px;
             font-size: 0.8rem;
             cursor: pointer;
             font-weight: bold;
+            box-shadow: 2px 2px 0px #000;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .admin-toggle-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px #000;
         }
 
         .admin-toggle-btn.active {
@@ -75,40 +83,61 @@
         }
 
         .section-box {
-            border: 1px solid var(--border-color);
-            padding: 16px;
+            border: 2px solid var(--border-color);
+            padding: 18px;
             margin-bottom: 24px;
+            background: #fff;
+            box-shadow: 4px 4px 0px #000000;
         }
 
         .section-box h3 {
             font-size: 1.1rem;
-            margin-bottom: 12px;
-            border-bottom: 1px dashed var(--border-color);
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--border-color);
             padding-bottom: 6px;
             text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-count {
+            background: #000;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 0;
         }
 
         .form-group {
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         label {
             display: block;
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             margin-bottom: 4px;
+            text-transform: uppercase;
         }
 
         input[type="text"],
         textarea,
-        input[type="date"] {
+        input[type="date"],
+        input[type="time"] {
             width: 100%;
-            padding: 8px 10px;
-            border: 1px solid var(--border-color);
+            padding: 10px;
+            border: 2px solid var(--border-color);
             background: #fff;
             color: #000;
             font-size: 0.95rem;
             outline: none;
+        }
+
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
 
         textarea {
@@ -119,31 +148,38 @@
         button.btn-submit {
             background-color: #000;
             color: #fff;
-            border: 1px solid #000;
-            padding: 10px 16px;
+            border: 2px solid #000;
+            padding: 12px 16px;
             font-weight: bold;
             cursor: pointer;
             width: 100%;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            box-shadow: 3px 3px 0px #666;
+            transition: all 0.1s;
         }
 
         button.btn-submit:hover {
-            background-color: #333;
+            background-color: #222;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000;
         }
 
         .task-list {
-            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .task-item {
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            margin-bottom: 12px;
+            border: 2px solid var(--border-color);
+            padding: 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             background: #fff;
+            box-shadow: 3px 3px 0px #000;
+            position: relative;
         }
 
         .task-item.pending {
@@ -152,18 +188,31 @@
         }
 
         .task-content h4 {
-            font-size: 1rem;
+            font-size: 1.05rem;
             margin-bottom: 4px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
         .task-content p {
-            font-size: 0.9rem;
-            margin-bottom: 6px;
+            font-size: 0.92rem;
+            margin-bottom: 8px;
         }
 
         .task-meta {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--gray-text);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .countdown-tag {
+            background: #000;
+            color: #fff;
+            padding: 2px 6px;
+            font-weight: bold;
+            font-size: 0.75rem;
         }
 
         .task-actions {
@@ -174,13 +223,18 @@
         }
 
         button.action-btn {
-            padding: 4px 8px;
-            font-size: 0.75srem;
-            border: 1px solid #000;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border: 2px solid #000;
             background: #fff;
             color: #000;
             cursor: pointer;
             font-weight: bold;
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        button.action-btn:hover {
+            transform: translate(-1px, -1px);
         }
 
         button.approve-btn {
@@ -193,28 +247,32 @@
             color: #000;
         }
 
-        .admin-panel {
-            display: none;
-            background: var(--gray-light);
-            border: 1px solid #000;
-            padding: 10px;
-            margin-bottom: 16px;
+        .admin-banner {
+            background: #000;
+            color: #fff;
+            padding: 10px 14px;
+            margin-bottom: 20px;
             font-size: 0.85rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border: 2px solid #000;
         }
 
         .empty-msg {
             text-align: center;
             color: var(--gray-text);
             font-style: italic;
-            padding: 16px 0;
+            padding: 18px 0;
+            border: 1px dashed #000;
         }
 
         @media (max-width: 600px) {
             .container {
                 padding: 12px;
+            }
+            .datetime-group {
+                grid-template-columns: 1fr;
             }
             .task-item {
                 flex-direction: column;
@@ -253,49 +311,59 @@
                     <label for="taskDesc">Nội dung chi tiết:</label>
                     <textarea id="taskDesc" placeholder="Mô tả cụ thể nhiệm vụ cần làm..." required></textarea>
                 </div>
-                <div class="form-group">
-                    <label for="taskDeadline">Hạn hoàn thành:</label>
-                    <input type="date" id="taskDeadline" required>
+                <div class="datetime-group">
+                    <div class="form-group">
+                        <label for="taskDate">Ngày hết hạn:</label>
+                        <input type="date" id="taskDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskTime">Giờ hết hạn:</label>
+                        <input type="time" id="taskTime" value="23:59" required>
+                    </div>
                 </div>
-                <button type="submit" class="btn-submit">Gửi nhiệm vụ (Chờ kiểm duyệt)</button>
+                <button type="submit" class="btn-submit">Gửi nhiệm vụ (Chờ Admin kiểm duyệt)</button>
             </form>
         </div>
 
         <!-- KHUNG ADMIN KIỂM DUYỆT (ẨN/HIỆN) -->
-        <div id="adminBanner" class="admin-panel" style="display: none;">
-            <span><strong>Đang ở Chế độ Admin:</strong> Bạn có quyền duyệt hoặc xóa các nhiệm vụ đang chờ.</span>
-            <span id="pendingCountBadge">0 nhiệm vụ chờ duyệt</span>
+        <div id="adminBanner" class="admin-banner" style="display: none;">
+            <span>⬛ <strong>ĐANG Ở CHẾ ĐỘ ADMIN:</strong> Bạn có quyền duyệt hoặc xóa nhiệm vụ.</span>
+            <span id="pendingCountBadge">0 chờ duyệt</span>
         </div>
 
         <!-- DANH SÁCH NHIỆM VỤ ĐÃ DUYỆT -->
         <div class="section-box">
-            <h3>Nhiệm vụ chính thức của lớp</h3>
-            <div id="approvedTasksList"></div>
+            <h3>
+                <span>Nhiệm vụ chính thức của lớp</span>
+                <span id="approvedCountBadge" class="badge-count">0</span>
+            </h3>
+            <div id="approvedTasksList" class="task-list"></div>
         </div>
 
         <!-- DANH SÁCH NHIỆM VỤ CHỜ KIỂM DUYỆT (CHỈ ADMIN THẤY) -->
         <div class="section-box" id="pendingSection" style="display: none;">
-            <h3>Danh sách chờ kiểm duyệt (Admin)</h3>
-            <div id="pendingTasksList"></div>
+            <h3>
+                <span>Danh sách chờ kiểm duyệt</span>
+                <span id="pendingCountHeaderBadge" class="badge-count">0</span>
+            </h3>
+            <div id="pendingTasksList" class="task-list"></div>
         </div>
     </div>
 
     <script>
-        // Key lưu trữ localStorage
-        const STORAGE_KEY = 'lop9b9_tasks_data';
-
-        // Trạng thái Admin
+        const STORAGE_KEY = 'lop9b9_tasks_v2';
         let isAdmin = false;
 
-        // Dữ liệu mẫu ban đầu (nếu chưa có trong localStorage)
+        // Dữ liệu mẫu khởi tạo (nếu chưa có trong localStorage)
         let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
             {
-                id: 1,
+                id: Date.now() - 100000,
                 author: "Ban Cán Sự lớp",
                 title: "Truy bài đầu giờ 15 phút",
-                desc: "Ôn tập lại phần hình học chương 1 để kiểm tra miệng.",
-                deadline: "2026-09-15",
-                status: "approved" // approved | pending
+                desc: "Ôn tập phần hình học chương 1.",
+                expireAt: new Date(Date.now() + 20 * 3600 * 1000).toISOString(), // Còn ~20 tiếng
+                status: "approved",
+                createdAt: Date.now()
             }
         ];
 
@@ -304,10 +372,23 @@
             renderTasks();
         }
 
+        // Tự động quét và xóa nhiệm vụ quá hạn 24 giờ kể từ lúc tạo hoặc quá hạn mốc
+        function cleanExpiredTasks() {
+            const now = Date.now();
+            const originalLength = tasks.length;
+            tasks = tasks.filter(t => {
+                const expireTime = new Date(t.expireAt).getTime();
+                return expireTime > now; // Giữ lại nhiệm vụ chưa hết hạn
+            });
+            if (tasks.length !== originalLength) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            }
+        }
+
         function toggleAdminMode() {
             if (!isAdmin) {
-                const pass = prompt("Nhập mật khẩu Admin (mặc định: admin123):");
-                if (pass === "admin123" || pass === "admin") {
+                const pass = prompt("Nhập mật khẩu Admin:");
+                if (pass === "admin123123123") {
                     isAdmin = true;
                 } else if (pass !== null) {
                     alert("Sai mật khẩu Admin!");
@@ -342,21 +423,27 @@
             const author = document.getElementById('authorName').value.trim();
             const title = document.getElementById('taskTitle').value.trim();
             const desc = document.getElementById('taskDesc').value.trim();
-            const deadline = document.getElementById('taskDeadline').value;
+            const taskDate = document.getElementById('taskDate').value;
+            const taskTime = document.getElementById('taskTime').value;
+
+            const expireAt = new Date(`${taskDate}T${taskTime}`).toISOString();
 
             const newTask = {
                 id: Date.now(),
                 author,
                 title,
                 desc,
-                deadline,
-                status: 'pending' // Mới gửi luôn ở trạng thái chờ duyệt
+                expireAt,
+                status: 'pending',
+                createdAt: Date.now()
             };
 
             tasks.push(newTask);
             saveData();
             document.getElementById('taskForm').reset();
-            alert("Nhiệm vụ của bạn đã được gửi và đang chờ Admin kiểm duyệt!");
+            // Đặt mặc định ngày hôm sau hoặc hôm nay cho dễ chọn
+            document.getElementById('taskDate').value = new Date().toISOString().split('T')[0];
+            alert("Nhiệm vụ đã được gửi lên hệ thống và đang chờ Admin duyệt!");
         }
 
         function approveTask(id) {
@@ -374,19 +461,32 @@
             }
         }
 
+        function getTimeRemaining(expireISO) {
+            const total = new Date(expireISO).getTime() - Date.now();
+            if (total <= 0) return "Đã hết hạn";
+            const hours = Math.floor(total / (1000 * 60 * 60));
+            const minutes = Math.floor((total / 1000 / 60) % 60);
+            return `Còn ${hours}h ${minutes}p`;
+        }
+
         function renderTasks() {
+            cleanExpiredTasks();
+
             const approvedListEl = document.getElementById('approvedTasksList');
             const pendingListEl = document.getElementById('pendingTasksList');
+            const approvedCountBadge = document.getElementById('approvedCountBadge');
             const pendingCountBadge = document.getElementById('pendingCountBadge');
+            const pendingCountHeaderBadge = document.getElementById('pendingCountHeaderBadge');
 
             const approvedTasks = tasks.filter(t => t.status === 'approved');
             const pendingTasks = tasks.filter(t => t.status === 'pending');
 
-            pendingCountBadge.textContent = `${pendingTasks.length} nhiệm vụ chờ duyệt`;
+            approvedCountBadge.textContent = approvedTasks.length;
+            pendingCountBadge.textContent = `${pendingTasks.length} chờ duyệt`;
+            pendingCountHeaderBadge.textContent = pendingTasks.length;
 
-            // Render nhiệm vụ đã duyệt
             if (approvedTasks.length === 0) {
-                approvedListEl.innerHTML = `<div class="empty-msg">Chưa có nhiệm vụ chính thức nào.</div>`;
+                approvedListEl.innerHTML = `<div class="empty-msg">Chưa có nhiệm vụ chính thức nào trên bảng.</div>`;
             } else {
                 approvedListEl.innerHTML = approvedTasks.map(t => `
                     <div class="task-item">
@@ -394,7 +494,8 @@
                             <h4>${escapeHtml(t.title)}</h4>
                             <p>${escapeHtml(t.desc)}</p>
                             <div class="task-meta">
-                                Người đăng: <strong>${escapeHtml(t.author)}</strong> | Hạn: <strong>${t.deadline}</strong>
+                                <span>Người đăng: <strong>${escapeHtml(t.author)}</strong></span>
+                                <span class="countdown-tag">${getTimeRemaining(t.expireAt)}</span>
                             </div>
                         </div>
                         ${isAdmin ? `
@@ -406,7 +507,6 @@
                 `).join('');
             }
 
-            // Render nhiệm vụ chờ duyệt (Chỉ hiện khi Admin bật chế độ Admin)
             if (isAdmin) {
                 if (pendingTasks.length === 0) {
                     pendingListEl.innerHTML = `<div class="empty-msg">Không có nhiệm vụ nào đang chờ duyệt.</div>`;
@@ -417,7 +517,8 @@
                                 <h4>${escapeHtml(t.title)}</h4>
                                 <p>${escapeHtml(t.desc)}</p>
                                 <div class="task-meta">
-                                    Người đăng: <strong>${escapeHtml(t.author)}</strong> | Hạn: <strong>${t.deadline}</strong>
+                                    <span>Người đăng: <strong>${escapeHtml(t.author)}</strong></span>
+                                    <span>Hạn: ${new Date(t.expireAt).toLocaleString('vi-VN')}</span>
                                 </div>
                             </div>
                             <div class="task-actions">
@@ -441,8 +542,12 @@
             return text.replace(/[&<>"']/g, m => map[m]);
         }
 
-        // Khởi chạy lần đầu
+        // Tự động gán ngày mặc định là hôm nay
+        document.getElementById('taskDate').value = new Date().toISOString().split('T')[0];
+
+        // Khởi chạy render lần đầu & tự động cập nhật thời gian đếm ngược mỗi phút
         renderTasks();
+        setInterval(renderTasks, 60000);
     </script>
 </body>
 </html>
