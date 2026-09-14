@@ -1,398 +1,587 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scientific Calculator</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ Fast Studio</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    user-select: none;
+*{
+    box-sizing:border-box;
 }
 
-    
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #202124;
-    font-family: Arial, sans-serif;
+body{
+    margin:0;
+    background:#1e1e1e;
+    color:#d4d4d4;
+    font:14px Consolas,"Courier New",monospace;
+    height:100vh;
+    overflow:hidden;
 }
 
-.calculator {
-    width: 390px;
-    background: #343638;
-    padding: 18px;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px #000;
+header{
+    height:48px;
+    background:#181818;
+    display:flex;
+    align-items:center;
+    padding:0 14px;
+    gap:10px;
+    border-bottom:1px solid #333;
 }
 
-.brand {
-    color: #ddd;
-    font-weight: bold;
-    font-size: 15px;
-    margin-bottom: 5px;
+.logo{
+    font-weight:bold;
+    color:white;
 }
 
-.model {
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 10px;
+.logo b{
+    color:#4ec9b0;
 }
 
-.screen {
-    background: #cbd5a7;
-    border: 5px solid #252525;
-    border-radius: 8px;
-    height: 105px;
-    padding: 10px;
-    color: #111;
-    overflow: hidden;
-    font-family: "Courier New", monospace;
+button,
+label.btn{
+    border:0;
+    background:#333;
+    color:#ddd;
+    padding:8px 13px;
+    border-radius:4px;
+    cursor:pointer;
+    font-family:inherit;
 }
 
-.mode {
-    font-size: 12px;
-    height: 20px;
+button:hover,
+label.btn:hover{
+    background:#444;
 }
 
-.expression {
-    height: 35px;
-    text-align: right;
-    font-size: 22px;
-    overflow-x: auto;
-    white-space: nowrap;
+.run{
+    background:#16825d;
+    color:white;
 }
 
-.result {
-    text-align: right;
-    font-size: 27px;
-    font-weight: bold;
-    overflow-x: auto;
-    white-space: nowrap;
+.submit{
+    background:#0969da;
+    color:white;
 }
 
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-    margin-top: 15px;
+main{
+    display:grid;
+    grid-template-columns:220px 1fr 330px;
+    height:calc(100vh - 48px);
 }
 
-button {
-    height: 48px;
-    border: 0;
-    border-radius: 8px;
-    background: #55585c;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #222;
+aside{
+    border-right:1px solid #333;
+    padding:12px;
+    background:#252526;
 }
 
-button:active {
-    transform: translateY(3px);
-    box-shadow: none;
+h4{
+    margin:4px 0 12px;
+    color:#bbb;
 }
 
-.func {
-    background: #45474a;
-    font-size: 14px;
+.file{
+    padding:8px;
+    cursor:pointer;
 }
 
-.orange {
-    background: #8b5a25;
+.file:hover{
+    background:#37373d;
 }
 
-.blue {
-    background: #315b80;
+#fileInput{
+    display:none;
 }
 
-.red {
-    background: #8b3030;
+.editorWrap{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
 }
 
-.equal {
-    background: #28743c;
+.tabs{
+    height:36px;
+    background:#252526;
+    padding:10px 14px;
+    color:white;
 }
 
-.zero {
-    grid-column: span 2;
+.codearea{
+    flex:1;
+    position:relative;
 }
 
-.history {
-    margin-top: 12px;
-    background: #292b2d;
-    color: #ddd;
-    border-radius: 8px;
-    padding: 8px;
-    height: 75px;
-    overflow-y: auto;
-    font-size: 12px;
+.lines{
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:45px;
+    background:#1e1e1e;
+    color:#858585;
+    text-align:right;
+    padding:12px 7px;
+    line-height:20px;
+    overflow:hidden;
+    white-space:pre;
+}
+
+.editor{
+    position:absolute;
+    left:45px;
+    right:0;
+    top:0;
+    bottom:0;
+    border:0;
+    resize:none;
+    outline:0;
+    background:#1e1e1e;
+    color:#d4d4d4;
+    padding:12px;
+    font:15px/20px Consolas,monospace;
+    tab-size:4;
+}
+
+.right{
+    border-left:1px solid #333;
+    background:#181818;
+    display:flex;
+    flex-direction:column;
+}
+
+.panel{
+    flex:1;
+    min-height:0;
+    padding:12px;
+    border-bottom:1px solid #333;
+}
+
+.out{
+    white-space:pre-wrap;
+    color:#d4d4d4;
+    height:100%;
+    overflow:auto;
+}
+
+.status{
+    height:24px;
+    background:#007acc;
+    color:white;
+    padding:4px 10px;
+    font:12px sans-serif;
+}
+
+.small{
+    font:12px sans-serif;
+    color:#aaa;
+    margin-top:8px;
+}
+
+textarea{
+    font-family:Consolas,monospace;
 }
 </style>
 </head>
 
 <body>
 
-<div class="calculator">
+<header>
 
-    <div class="brand">CASIO</div>
-    <div class="model">fx-580VN X • Scientific Calculator</div>
+<div class="logo">
+    <b>&lt;/&gt;</b> C++ Fast Studio
+</div>
 
-    <div class="screen">
-        <div class="mode" id="mode">DEG</div>
-        <div class="expression" id="expression"></div>
-        <div class="result" id="result">0</div>
-    </div>
+<button class="run" onclick="runCode()">
+    ▶ Run
+</button>
 
-    <div class="buttons">
+<button class="submit" onclick="submitCode()">
+    ⇧ Submit
+</button>
 
-        <button class="orange" onclick="toggleShift()">SHIFT</button>
-        <button class="blue" onclick="toggleAlpha()">ALPHA</button>
-        <button class="func" onclick="clearAll()">AC</button>
-        <button class="func" onclick="deleteLast()">DEL</button>
-        <button class="func" onclick="insert('(')">(</button>
+<label class="btn" for="fileInput">
+    ＋ Add file của thầy
+</label>
 
-        <button class="func" onclick="insert('sin(')">sin</button>
-        <button class="func" onclick="insert('cos(')">cos</button>
-        <button class="func" onclick="insert('tan(')">tan</button>
-        <button class="func" onclick="insert('log(')">log</button>
-        <button class="func" onclick="insert('ln(')">ln</button>
+<input
+    id="fileInput"
+    type="file"
+    accept=".cpp,.cc,.cxx,.txt"
+>
 
-        <button class="func" onclick="insert('asin(')">sin⁻¹</button>
-        <button class="func" onclick="insert('acos(')">cos⁻¹</button>
-        <button class="func" onclick="insert('atan(')">tan⁻¹</button>
-        <button class="func" onclick="insert('sqrt(')">√</button>
-        <button class="func" onclick="square()">x²</button>
+<span id="filename" class="small">
+    main.cpp
+</span>
 
-        <button class="func" onclick="insert('π')">π</button>
-        <button class="func" onclick="insert('e')">e</button>
-        <button class="func" onclick="insert('^')">xʸ</button>
-        <button class="func" onclick="insert('%')">%</button>
-        <button class="func" onclick="insert(')')">)</button>
+</header>
 
-        <button onclick="insert('7')">7</button>
-        <button onclick="insert('8')">8</button>
-        <button onclick="insert('9')">9</button>
-        <button class="red" onclick="insert('/')">÷</button>
-        <button class="func" onclick="toggleAngle()">DRG</button>
 
-        <button onclick="insert('4')">4</button>
-        <button onclick="insert('5')">5</button>
-        <button onclick="insert('6')">6</button>
-        <button class="red" onclick="insert('*')">×</button>
-        <button class="func" onclick="useAns()">Ans</button>
+<main>
 
-        <button onclick="insert('1')">1</button>
-        <button onclick="insert('2')">2</button>
-        <button onclick="insert('3')">3</button>
-        <button class="red" onclick="insert('-')">−</button>
-        <button class="func" onclick="factorial()">x!</button>
+<!-- FILE EXPLORER -->
 
-        <button class="zero" onclick="insert('0')">0</button>
-        <button onclick="insert('.')">.</button>
-        <button class="red" onclick="insert('+')">+</button>
-        <button class="equal" onclick="calculate()">=</button>
+<aside>
 
-    </div>
+<h4>EXPLORER</h4>
 
-    <div class="history" id="history">
-        Lịch sử:
-    </div>
+<div class="file">
+    ▾ 📁 PROJECT
+</div>
+
+<div class="file">
+    　📄 main.cpp
+</div>
+
+<div class="small">
+    Thêm file .cpp/.txt để nạp code.
+</div>
+
+</aside>
+
+
+<!-- EDITOR -->
+
+<section class="editorWrap">
+
+<div class="tabs">
+    main.cpp
+</div>
+
+<div class="codearea">
+
+<div class="lines" id="lines">
+1
+</div>
+
+<textarea
+    spellcheck="false"
+    class="editor"
+    id="code"
+>#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    cout << "Hello, bro!" << endl;
+    return 0;
+}</textarea>
 
 </div>
 
+<div class="status">
+
+C++　 UTF-8　 Ln
+<span id="ln">1</span>,
+Col
+<span id="col">1</span>
+
+</div>
+
+</section>
+
+
+<!-- RIGHT PANEL -->
+
+<section class="right">
+
+<div class="panel">
+
+<h4>
+INPUT
+</h4>
+
+<textarea
+    id="stdin"
+    style="
+    width:100%;
+    height:80%;
+    background:#111;
+    color:#ddd;
+    border:1px solid #444;
+    padding:8px;
+    "
+    placeholder="Nhập input ở đây..."
+></textarea>
+
+</div>
+
+
+<div class="panel">
+
+<h4>
+OUTPUT / TERMINAL
+</h4>
+
+<div
+    id="output"
+    class="out"
+>
+Sẵn sàng. Bấm Run để chạy code.
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
 <script>
 
-let expression = "";
-let ans = 0;
-let angle = "DEG";
-let shift = false;
-let alpha = false;
+const code =
+document.getElementById("code");
 
-const exp = document.getElementById("expression");
-const result = document.getElementById("result");
-const mode = document.getElementById("mode");
-const history = document.getElementById("history");
+const lines =
+document.getElementById("lines");
 
-function update() {
-    exp.textContent = expression;
-    mode.textContent =
-        angle +
-        (shift ? "  SHIFT" : "") +
-        (alpha ? "  ALPHA" : "");
+const output =
+document.getElementById("output");
+
+
+/* UPDATE LINE NUMBER */
+
+function update(){
+
+    let count =
+        code.value.split("\n").length;
+
+    lines.textContent =
+        Array.from(
+            {length:count},
+            (_,i)=>i+1
+        ).join("\n");
+
+
+    let position =
+        code.selectionStart;
+
+    let before =
+        code.value.slice(0,position);
+
+    let arr =
+        before.split("\n");
+
+
+    document.getElementById("ln")
+        .textContent = arr.length;
+
+    document.getElementById("col")
+        .textContent =
+        arr[arr.length-1].length + 1;
 }
 
-function insert(x) {
-    expression += x;
-    update();
-}
 
-function clearAll() {
-    expression = "";
-    result.textContent = "0";
-    update();
-}
+code.addEventListener(
+    "input",
+    update
+);
 
-function deleteLast() {
-    expression = expression.slice(0, -1);
-    update();
-}
+code.addEventListener(
+    "keyup",
+    update
+);
 
-function square() {
-    if (expression) expression += "^2";
-    update();
-}
+code.addEventListener(
+    "click",
+    update
+);
 
-function useAns() {
-    expression += ans;
-    update();
-}
 
-function toggleShift() {
-    shift = !shift;
-    update();
-}
+code.addEventListener(
+    "scroll",
+    ()=>{
+        lines.scrollTop =
+            code.scrollTop;
+    }
+);
 
-function toggleAlpha() {
-    alpha = !alpha;
-    update();
-}
 
-function toggleAngle() {
-    if (angle === "DEG")
-        angle = "RAD";
-    else
-        angle = "DEG";
+/* LOAD FILE */
 
-    update();
-}
+document
+.getElementById("fileInput")
+.addEventListener(
+    "change",
+    async function(e){
 
-function factorial() {
-    expression += "!";
-    update();
-}
+        let file =
+            e.target.files[0];
 
-function fact(n) {
-    if (n < 0 || !Number.isInteger(n))
-        throw Error();
+        if(!file)
+            return;
 
-    let r = 1;
+        code.value =
+            await file.text();
 
-    for (let i = 2; i <= n; i++)
-        r *= i;
+        document
+        .getElementById("filename")
+        .textContent =
+            file.name;
 
-    return r;
-}
+        update();
 
-function calculate() {
+        output.textContent =
+            "Đã nạp file: "
+            + file.name;
+    }
+);
 
-    if (!expression) return;
 
-    try {
+/* TAB */
 
-        let e = expression;
+code.addEventListener(
+    "keydown",
+    function(e){
 
-        e = e.replace(/π/g, "Math.PI");
-        e = e.replace(/\be\b/g, "Math.E");
+        if(e.key === "Tab"){
 
-        e = e.replace(/sqrt\(/g, "Math.sqrt(");
+            e.preventDefault();
 
-        e = e.replace(/log\(/g, "Math.log10(");
-        e = e.replace(/ln\(/g, "Math.log(");
+            let start =
+                code.selectionStart;
 
-        if (angle === "DEG") {
+            let end =
+                code.selectionEnd;
 
-            e = e.replace(/sin\(/g,
-                "Math.sin(Math.PI/180*");
+            code.setRangeText(
+                "    ",
+                start,
+                end,
+                "end"
+            );
 
-            e = e.replace(/cos\(/g,
-                "Math.cos(Math.PI/180*");
-
-            e = e.replace(/tan\(/g,
-                "Math.tan(Math.PI/180*");
-
-            e = e.replace(/asin\(/g,
-                "(180/Math.PI*Math.asin(");
-
-            e = e.replace(/acos\(/g,
-                "(180/Math.PI*Math.acos(");
-
-            e = e.replace(/atan\(/g,
-                "(180/Math.PI*Math.atan(");
-        }
-        else {
-
-            e = e.replace(/sin\(/g, "Math.sin(");
-            e = e.replace(/cos\(/g, "Math.cos(");
-            e = e.replace(/tan\(/g, "Math.tan(");
-
-            e = e.replace(/asin\(/g, "Math.asin(");
-            e = e.replace(/acos\(/g, "Math.acos(");
-            e = e.replace(/atan\(/g, "Math.atan(");
+            update();
         }
 
-        e = e.replace(/\^/g, "**");
 
-        e = e.replace(/(\d+(?:\.\d+)?)%/g,
-            "($1/100)");
+        /* CTRL + ENTER */
 
-        e = e.replace(/(\d+)!/g,
-            "fact($1)");
+        if(
+            (e.ctrlKey || e.metaKey)
+            &&
+            e.key === "Enter"
+        ){
 
-        let value = Function(
-            "fact",
-            '"use strict"; return (' + e + ')'
-        )(fact);
+            e.preventDefault();
 
-        if (!Number.isFinite(value))
-            throw Error();
-
-        value = Math.round(value * 1e12) / 1e12;
-
-        ans = value;
-
-        result.textContent = value;
-
-        history.innerHTML +=
-            "<div>" +
-            expression +
-            " = <b>" +
-            value +
-            "</b></div>";
+            runCode();
+        }
 
     }
-    catch {
-        result.textContent = "Math ERROR";
+);
+
+
+/* RUN */
+
+async function runCode(){
+
+    output.textContent =
+        "▶ Đang chuẩn bị chạy...\n";
+
+
+    let source =
+        code.value;
+
+
+    if(
+        !/int\s+main\s*\(/.test(source)
+    ){
+
+        output.textContent =
+            "❌ Compile error:\n"
+            + "Không tìm thấy int main().";
+
+        return;
     }
+
+
+    /*
+       Đây là phần demo.
+       HTML thuần không tự compile
+       được C++ native.
+    */
+
+    let matches =
+        [
+            ...source.matchAll(
+                /cout\s*<<\s*"([^"]*)"/g
+            )
+        ];
+
+
+    if(matches.length){
+
+        let result =
+            matches
+            .map(
+                x =>
+                x[1]
+                .replace(/\\n/g,"\n")
+            )
+            .join("");
+
+
+        output.textContent =
+            "▶ Program output:\n"
+            + result;
+
+    }
+
+    else{
+
+        output.textContent =
+            "⚠️ Code đã được nhận.\n\n"
+            +
+            "Muốn Run C++ thật cần kết nối "
+            +
+            "compiler/backend.";
+    }
+
 }
 
-document.addEventListener("keydown", function(e) {
 
-    let k = e.key;
+/* SUBMIT */
 
-    if (
-        (k >= "0" && k <= "9") ||
-        "+-*/().^%".includes(k)
-    ) {
-        insert(k);
-    }
+function submitCode(){
 
-    if (k === "Enter")
-        calculate();
+    localStorage.setItem(
+        "cpp-fast-studio-code",
+        code.value
+    );
 
-    if (k === "Backspace")
-        deleteLast();
 
-    if (k === "Escape")
-        clearAll();
+    output.textContent =
+        "⇧ SUBMIT\n\n"
+        +
+        "Code đã được lưu cục bộ.\n"
+        +
+        "Thời gian: "
+        +
+        new Date()
+        .toLocaleTimeString("vi-VN")
+        +
+        "\n\n"
+        +
+        "Muốn submit thật tới hệ thống "
+        +
+        "chấm bài thì cần URL/API của hệ thống.";
+}
 
-});
+
+/* LOAD SAVED CODE */
+
+let saved =
+    localStorage.getItem(
+        "cpp-fast-studio-code"
+    );
+
+
+if(saved){
+
+    code.value =
+        saved;
+}
+
 
 update();
 
