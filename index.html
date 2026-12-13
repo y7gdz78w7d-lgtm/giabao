@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>For Vithao 💗</title>
 
 <style>
@@ -14,37 +15,51 @@
 
 body {
     min-height: 100vh;
+    font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #ffd6e7, #fff0f5);
-    font-family: Arial, sans-serif;
+    background: #b9e8ff;
     overflow: hidden;
+    transition: background 1s ease;
+    padding: 15px;
+}
+
+/* MÀN HÌNH GAME */
+
+body.game-mode {
+    background: linear-gradient(135deg,#a8ddff,#d8f3ff,#b5e8ff);
+}
+
+body.love-mode {
+    background: linear-gradient(135deg,#ff9ec5,#ffd6e7,#ffb4d0);
 }
 
 .container {
-    width: 90%;
-    max-width: 400px;
-    background: white;
-    padding: 25px;
+    width: 100%;
+    max-width: 390px;
+    padding: 25px 20px;
+    background: rgba(255,255,255,.92);
     border-radius: 25px;
     text-align: center;
-    box-shadow: 0 10px 30px #ff8eb455;
+    box-shadow: 0 10px 35px #498db455;
+    position: relative;
+    z-index: 2;
 }
 
 h1 {
-    color: #ff5790;
+    color: #ff5795;
     margin-bottom: 12px;
 }
 
 p {
-    color: #aa7188;
-    margin-bottom: 20px;
+    color: #8c8090;
+    margin: 12px 0;
+    line-height: 1.5;
 }
 
 .heart {
-    font-size: 45px;
-    margin-bottom: 10px;
+    font-size: 48px;
     animation: heartbeat 1s infinite;
 }
 
@@ -52,145 +67,233 @@ p {
     50% { transform: scale(1.2); }
 }
 
+/* PUZZLE */
+
 #puzzle {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
     width: 100%;
     aspect-ratio: 1;
-    background: #ffd4e4;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 5px;
+    background: #b9e5ff;
     padding: 5px;
     border-radius: 15px;
+    margin: 18px auto;
 }
 
 .tile {
     border: none;
-    border-radius: 8px;
-    background: #ff8eb4;
+    border-radius: 10px;
+    background: linear-gradient(145deg,#54baff,#3498db);
     color: white;
-    font-size: 25px;
+    font-size: 27px;
     font-weight: bold;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .tile.empty {
-    background: #fff0f5;
+    background: #e9f7ff;
 }
 
 button {
     border: none;
-    padding: 13px 25px;
+    padding: 13px 24px;
     border-radius: 30px;
-    background: #ff69a0;
+    background: #ff70a6;
     color: white;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 15px;
-    transition: .3s;
+    margin: 7px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-    transform: scale(1.06);
-    background: #ff478a;
+button:active {
+    transform: scale(.95);
 }
+
+/* CÁC MÀN HÌNH */
 
 #reward, #love {
     display: none;
 }
 
-#love h1 {
-    font-size: 32px;
-}
-
-#love h2 {
-    color: #ff5790;
-    margin: 15px;
-    font-size: 28px;
-}
-
-#love p {
-    font-size: 18px;
-}
-
-#love .big-heart {
-    font-size: 75px;
+#reward .gift {
+    font-size: 85px;
     animation: heartbeat 1s infinite;
 }
 
+/* MÀN HÌNH TỎ TÌNH */
+
+#love h1 {
+    font-size: 32px;
+    color: #ff3f87;
+}
+
+#love h2 {
+    font-size: 34px;
+    color: #fa4d93;
+    margin: 15px;
+}
+
+.big-heart {
+    font-size: 75px;
+    animation: heartbeat .8s infinite;
+}
+
+/* NÚT YES NO */
+
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#yesBtn {
+    background: #ff4e91;
+    z-index: 2;
+}
+
+#noBtn {
+    background: #aaa;
+    position: absolute;
+    left: 58%;
+    top: 0;
+    z-index: 5;
+    transition: left .15s, top .15s;
+}
+
+/* HIỆU ỨNG NỔ */
+
+.particle {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    z-index: 99;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) scale(.4);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x),var(--y)) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
 #answer {
-    color: #ff5790;
-    margin-top: 15px;
+    color: #ff4088;
     font-weight: bold;
+    font-size: 18px;
+    margin-top: 15px;
 }
 
 </style>
 </head>
 
-<body>
+<body class="game-mode">
 
 <div class="container">
 
     <!-- GAME -->
-    <div id="game">
-        <div class="heart">💗</div>
 
-        <h1>A Little Surprise</h1>
+    <div id="game">
+
+        <div class="heart">💙</div>
+
+        <h1>Little Puzzle!</h1>
 
         <p>
-            Hoàn thành trò chơi để nhận món quà bí mật nhé!
+            Giải câu đố để mở món quà bí mật nhé Vithao! 🥺
         </p>
 
         <div id="puzzle"></div>
 
-        <p id="message" style="margin-top:15px">
-            Sắp xếp các số từ 1 đến 8 nhé!
+        <p id="message">
+            Sắp xếp các số từ 1 đến 8 nha!
         </p>
 
-        <button onclick="shuffle()">Chơi lại 🔄</button>
+        <button onclick="shuffle()">🔄 Chơi lại</button>
+
     </div>
 
-    <!-- REWARD -->
+    <!-- NHẬN THƯỞNG -->
+
     <div id="reward">
-        <div class="heart">🎁</div>
-        <h1>Congratulations!</h1>
-        <p>Bạn đã hoàn thành thử thách!</p>
-        <p>Phần thưởng đang chờ bạn...</p>
+
+        <div class="gift">🎁</div>
+
+        <h1>YOU DID IT!</h1>
+
+        <p>
+            Bạn đã hoàn thành thử thách!
+            Có một món quà dành riêng cho bạn 💗
+        </p>
 
         <button onclick="showLove()">
             NHẬN THƯỞNG 💝
         </button>
+
     </div>
 
-    <!-- LOVE -->
+    <!-- TỎ TÌNH -->
+
     <div id="love">
+
         <div class="big-heart">💗</div>
 
         <h1>I LOVE YOU</h1>
 
         <h2>VITHAO</h2>
 
-        <p>Will you be my gf? 🥺</p>
+        <p style="font-size:20px;font-weight:bold;color:#fa5795">
+            Will you be my gf? 🥺
+        </p>
 
         <p>You are my favorite person 💕</p>
 
-        <button onclick="sayYes()">YES 💗</button>
+        <div class="buttons" id="buttons">
 
-        <button onclick="sayNo()">NO 🥺</button>
+            <button id="yesBtn" onclick="sayYes()">
+                YES 💗
+            </button>
+
+            <button id="noBtn">
+                NO 🥺
+            </button>
+
+        </div>
 
         <div id="answer"></div>
+
     </div>
 
 </div>
 
 <script>
+
+/* PUZZLE */
+
 let tiles = [];
 
 function render() {
+
     const puzzle = document.getElementById("puzzle");
     puzzle.innerHTML = "";
 
-    tiles.forEach((n, i) => {
+    tiles.forEach((n,i) => {
+
         const btn = document.createElement("button");
 
         btn.className = "tile" + (n === 0 ? " empty" : "");
@@ -199,53 +302,56 @@ function render() {
         btn.onclick = () => move(i);
 
         puzzle.appendChild(btn);
+
     });
 
-    if (tiles.every((n, i) =>
-        n === (i === 8 ? 0 : i + 1)
-    )) {
+    if (tiles.every((n,i) => n === (i === 8 ? 0 : i+1))) {
+
         document.getElementById("game").style.display = "none";
         document.getElementById("reward").style.display = "block";
+
     }
+
 }
 
 function move(i) {
+
     const empty = tiles.indexOf(0);
 
     const adjacent =
-        Math.abs(Math.floor(i / 3) - Math.floor(empty / 3)) +
-        Math.abs(i % 3 - empty % 3) === 1;
+        Math.abs(Math.floor(i/3)-Math.floor(empty/3)) +
+        Math.abs(i%3-empty%3) === 1;
 
     if (!adjacent) return;
 
-    [tiles[i], tiles[empty]] =
-    [tiles[empty], tiles[i]];
+    [tiles[i],tiles[empty]] = [tiles[empty],tiles[i]];
 
     render();
+
 }
 
 function shuffle() {
+
     tiles = [1,2,3,4,5,6,7,8,0];
 
-    for (let i = 0; i < 150; i++) {
+    for (let i=0;i<150;i++) {
+
         const empty = tiles.indexOf(0);
         const options = [];
 
-        for (let j = 0; j < 9; j++) {
+        for (let j=0;j<9;j++) {
+
             if (
-                Math.abs(Math.floor(j / 3) - Math.floor(empty / 3)) +
-                Math.abs(j % 3 - empty % 3) === 1
-            ) {
-                options.push(j);
-            }
+                Math.abs(Math.floor(j/3)-Math.floor(empty/3)) +
+                Math.abs(j%3-empty%3) === 1
+            ) options.push(j);
+
         }
 
-        const pick = options[
-            Math.floor(Math.random() * options.length)
-        ];
+        const pick = options[Math.floor(Math.random()*options.length)];
 
-        [tiles[empty], tiles[pick]] =
-        [tiles[pick], tiles[empty]];
+        [tiles[empty],tiles[pick]] = [tiles[pick],tiles[empty]];
+
     }
 
     document.getElementById("game").style.display = "block";
@@ -253,22 +359,99 @@ function shuffle() {
     document.getElementById("love").style.display = "none";
 
     render();
+
 }
+
+/* NỔ TIM MÀU HỒNG */
+
+function explosion() {
+
+    const emojis = ["💗","💕","💖","💘","🌸","🎀","✨","💝"];
+
+    for (let i=0;i<90;i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        particle.textContent = emojis[
+            Math.floor(Math.random()*emojis.length)
+        ];
+
+        const angle = Math.random()*Math.PI*2;
+        const distance = 100 + Math.random()*350;
+
+        particle.style.setProperty("--x",
+            Math.cos(angle)*distance+"px");
+
+        particle.style.setProperty("--y",
+            Math.sin(angle)*distance+"px");
+
+        particle.style.fontSize =
+            (15+Math.random()*25)+"px";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(),1600);
+
+    }
+
+}
+
+/* HIỆN LỜI TỎ TÌNH */
 
 function showLove() {
+
+    document.body.className = "love-mode";
+
     document.getElementById("reward").style.display = "none";
     document.getElementById("love").style.display = "block";
+
+    explosion();
+
 }
+
+/* NÚT NO CHẠY TRỐN */
+
+const noBtn = document.getElementById("noBtn");
+const buttons = document.getElementById("buttons");
+
+function moveNo() {
+
+    const area = buttons.getBoundingClientRect();
+
+    const maxX = area.width - noBtn.offsetWidth;
+    const maxY = area.height - noBtn.offsetHeight;
+
+    const x = Math.random()*Math.max(0,maxX);
+    const y = Math.random()*Math.max(0,maxY);
+
+    noBtn.style.left = x+"px";
+    noBtn.style.top = y+"px";
+
+}
+
+noBtn.addEventListener("pointerenter", moveNo);
+
+noBtn.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+/* YES */
 
 function sayYes() {
-    document.getElementById("answer").innerHTML =
-    "YAYYYYY 💗 I LOVE YOU SO MUCH!!!";
-}
 
-function sayNo() {
     document.getElementById("answer").innerHTML =
-    "Please reconsider 🥺💕";
+        "YAYYYYY!!! 💗💗💗 I LOVE YOU SO MUCH!!!";
+
+    explosion();
+
 }
 
 shuffle();
+
 </script>
+
+</body>
+</html>
